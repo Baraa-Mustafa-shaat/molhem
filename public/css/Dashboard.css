@@ -1,0 +1,123 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --success-color: #4cc9f0;
+    --dark-bg: #0f172a;
+    --light-bg: #f8f9fa;
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+    --sidebar-width: 280px;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f1f5f9;
+    color: #334155;
+    overflow-x: hidden;
+}
+ 
+.main-content {
+    margin-right: var(--sidebar-width);
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.top-navbar {
+    background: #fff;
+    border-radius: 16px;
+    padding: 15px 25px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* تنسيق البطاقات الجديد */
+.stat-card {
+    border: none;
+    border-radius: 20px;
+    padding: 25px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-card:hover { transform: translateY(-5px); }
+
+.stat-card .icon-bg {
+    position: absolute;
+    left: -15px;
+    bottom: -15px;
+    font-size: 6rem;
+    opacity: 0.15;
+    transform: rotate(15deg);
+}
+
+.stat-card h2 { font-weight: 800; margin-bottom: 0; font-size: 2.2rem; }
+.stat-card h5 { font-size: 0.9rem; opacity: 0.85; margin-bottom: 5px; }
+
+.bg-gradient-primary { background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%); }
+.bg-gradient-success { background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%); }
+.bg-gradient-warning { background: linear-gradient(135deg, #f72585 0%, #b5179e 100%); }
+.bg-gradient-info    { background: linear-gradient(135deg, #3f37c9 0%, #7209b7 100%); }
+
+.custom-table-container {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--card-shadow);
+}
+
+.table thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    font-weight: 500;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+/* حالات التسجيل */
+.status-active { background-color: #dcfce7; color: #166534; }
+.status-cancelled { background-color: #fee2e2; color: #991b1b; }
+.status-completed { background-color: #e0e7ff; color: #3730a3; }
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: 0.2s;
+}
+.btn-icon-view { background: #e0e7ff; color: #4361ee; }
+.btn-icon-view:hover { background: #4361ee; color: #fff; }
+.btn-icon-del { background: #fee2e2; color: #ef4444; }
+.btn-icon-del:hover { background: #ef4444; color: #fff; }
+
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(100%); }
+    .sidebar.active { transform: translateX(0); }
+    .main-content { margin-right: 0; }
+}

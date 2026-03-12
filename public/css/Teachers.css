@@ -1,0 +1,214 @@
+/* --- 1. المتغيرات والهوية البصرية --- */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --success-color: #4cc9f0;
+    --danger-color: #ef4444;
+    --dark-bg: #0f172a;
+    --sidebar-bg: #1e293b;
+    --light-bg: #f8f9fa;
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 75px;
+    --transition-speed: 0.4s;
+    --transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f1f5f9;
+    color: #334155;
+    overflow-x: hidden;
+    direction: rtl; /* اتجاه عربي */
+}
+
+
+/* --- 3. المحتوى الرئيسي --- */
+.main-content {
+    margin-right: var(--sidebar-width);
+    padding: 30px;
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+/* تعديل الهامش تلقائياً عند تصغير السايدبار */
+body.sidebar-is-collapsed .main-content {
+    margin-right: var(--sidebar-collapsed-width);
+}
+
+.top-navbar {
+    background: #fff;
+    border-radius: 16px;
+    padding: 15px 25px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- 4. تصميم صفحة المدرسين والأدوات --- */
+
+/* بطاقات تقسيم المودال */
+.section-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.section-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.05);
+}
+
+.section-header {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+/* أداة اختيار المواد (Subject Search) */
+.subject-input-wrapper {
+    min-height: 50px;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.subject-input-wrapper:focus-within {
+    border-color: var(--primary-color);
+    /* ring: 3px rgba(67, 97, 238, 0.1); */
+}
+
+.subject-chip {
+    background: #e0e7ff;
+    color: var(--primary-color);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+}
+
+.subject-chip i { 
+    cursor: pointer; 
+    font-size: 0.8rem;
+    transition: 0.2s; 
+}
+.subject-chip i:hover { color: var(--danger-color); }
+
+/* أزرار الصفوف الدراسية (Pills) */
+.grade-selection-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.grade-label-btn {
+    padding: 10px 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: #fff;
+    color: #64748b;
+}
+
+.grade-check:checked + .grade-label-btn {
+    background: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(67, 97, 238, 0.2);
+}
+
+/* جدول المواعيد */
+.add-time-box {
+    border-right: 4px solid var(--success-color);
+    background: #f0fdfa;
+}
+
+.schedule-item {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.schedule-item:hover {
+    background: #f8fafc;
+}
+
+/* --- 5. الجداول والمودال --- */
+.custom-table-container {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--card-shadow);
+}
+
+.table thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 18px 15px;
+}
+
+.modal-content {
+    border-radius: 24px;
+    border: none;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 20px 25px;
+    border: none;
+}
+
+.modal-title { font-weight: 800; }
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* استجابة الشاشات */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(100%); }
+    .sidebar.active { transform: translateX(0); }
+    .main-content { margin-right: 0 !important; }
+}

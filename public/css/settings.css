@@ -1,0 +1,187 @@
+/* --- 1. الهوية اللونية والمتغيرات (الموحدة) --- */
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --success-color: #25d366; /* لون واتساب */
+    --navy-dark: #1e293b;    /* لون السايدبار المعتمد */
+    --navy-darker: #0f172a;
+    --light-bg: #f8faff;
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 75px;
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--light-bg);
+    color: #334155;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+/* --- 3. المحتوى الرئيسي --- */
+.main-content {
+    margin-right: var(--sidebar-width);
+    padding: 40px;
+    transition: var(--transition-smooth);
+}
+
+.main-content.expanded {
+    margin-right: var(--sidebar-collapsed-width);
+}
+
+.header-section {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    border-right: 6px solid var(--primary-color);
+    margin-bottom: 30px;
+}
+
+/* --- 4. التبويبات (Pills) بلمسة زجاجية --- */
+.tabs-container {
+    background: #e2e8f0;
+    padding: 6px;
+    border-radius: 18px;
+    display: inline-flex;
+    gap: 5px;
+}
+
+.nav-pills .nav-link {
+    border-radius: 14px;
+    color: #64748b !important;
+    font-weight: 700;
+    padding: 10px 25px;
+    border: none !important;
+}
+
+.nav-pills .nav-link.active {
+    background: white !important;
+    color: var(--primary-color) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* --- 5. الكروت والتقارير --- */
+.settings-tab-card {
+    background: white;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(67, 97, 238, 0.05);
+}
+
+.report-card {
+    background: white;
+    border: 2px solid #f1f5f9;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.report-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-8px);
+    background: linear-gradient(to bottom, #ffffff, #f0f4ff);
+    box-shadow: 0 15px 35px rgba(67, 97, 238, 0.1);
+}
+
+.report-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    transition: 0.3s;
+}
+
+.report-card:hover .report-icon {
+    transform: scale(1.1);
+}
+
+/* --- 6. عناصر الإدخال والواتساب --- */
+.custom-input {
+    border: 2px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 12px 18px;
+    background: #f8fafc;
+    transition: 0.3s;
+}
+
+.custom-input:focus {
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
+    border-color: var(--primary-color);
+    background: #fff;
+}
+
+.btn-whatsapp {
+    background: var(--success-color);
+    color: white;
+    border-radius: 12px;
+    border: none;
+    padding: 12px 25px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.btn-whatsapp:hover {
+    background: #1da851;
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+    color: white;
+}
+
+/* --- 7. الجداول الاحترافية --- */
+.custom-table-wrapper {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.custom-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+    border: none;
+    padding: 20px 15px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.custom-table tbody td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #fcfdfe;
+}
+
+.btn-whatsapp-alt { background: #128c7e; color: white; border-radius: 12px; border: none; padding: 12px; }
+
+/* --- ملحقات جمالية --- */
+.bg-primary-soft { background: #eef2ff; color: var(--primary-color); }
+.bg-success-soft { background: #ecfdf5; color: #10b981; }
+.bg-warning-soft { background: #fffbeb; color: #f59e0b; }
+
+.fw-800 { font-weight: 800; }
+.fw-700 { font-weight: 700; }
+
+/* شاشات الموبايل */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(100%); }
+    .sidebar.active { transform: translateX(0); }
+    .main-content { margin-right: 0 !important; padding: 20px; }
+}

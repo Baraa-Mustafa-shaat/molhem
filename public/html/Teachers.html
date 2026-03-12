@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المدرسين | مركز ملهم التعليمي</title>
+    <link rel="icon" href="/images/logo.PNG" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link rel="stylesheet" href="/css/Teachers.css">
+        <link rel="stylesheet" href="../css/common.css">
+        <script src="../js/common.js"></script>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="brand-logo" id="brandLogo" title="اضغط لتصغير/تكبير القائمة" style="cursor: pointer;">
+        <i class="fas fa-layer-group"></i>
+        <span class="logo-text"> مركز ملهم التعليمي</span>
+    </div>
+    <ul class="nav flex-column" id="sidebarMenu">
+        <li class="nav-item">
+            <a class="nav-link " href="/Mulhem_Education_Center/main"><i class="fas fa-home"></i> <span>الرئيسـية</span></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Mulhem_Education_Center/students"><i class="fas fa-user-graduate"></i> <span>الطـلاب</span></a>
+        </li>
+        
+        <li class="nav-item" id="menu-teachers">
+            <a class="nav-link active" href="/Mulhem_Education_Center/teachers"><i class="fas fa-chalkboard-teacher"></i> <span>المدرسين</span></a>
+        </li>
+        <li class="nav-item" id="menu-courses">
+            <a class="nav-link" href="/Mulhem_Education_Center/courses"><i class="fas fa-book-reader"></i> <span>الدورات والشُعب</span></a>
+        </li>
+        
+        <li class="nav-item">
+            <a class="nav-link" href="/Mulhem_Education_Center/money-records"><i class="fas fa-wallet"></i> <span>المالية</span></a>
+        </li>
+        <li class="nav-item" id="menu-settings">
+            <a class="nav-link" href="/Mulhem_Education_Center/advanced-settings"><i class="fas fa-user-shield"></i> <span>الأدوار المتقدمة</span></a>
+        </li>
+        
+        <li class="nav-item">
+            <a class="nav-link text-danger" href="javascript:void(0)" id="logoutBtn" data-url="/Mulhem_Education_Center/logout">
+                <i class="fas fa-sign-out-alt"></i> <span>خروج</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="main-content">
+    
+    <div class="top-navbar">
+        <button class="btn btn-light d-md-none" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+        <div class="d-flex align-items-center justify-content-between w-100">
+            <h4 class="mb-0 fw-bold text-dark">إدارة المدرسين</h4>
+            <span class="text-muted fw-bold small" id="currentDateDisplay"></span>
+        </div>
+    </div>
+
+    <div class="card p-4 shadow-sm mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div>
+                <h5 class="fw-bold mb-1">الكادر التعليمي</h5>
+                <p class="text-muted small mb-0">إدارة بيانات المدرسين وجداولهم</p>
+            </div>
+            <button class="btn btn-primary px-4 py-2" onclick="openAddModal()">
+                <i class="fas fa-plus-circle me-2"></i> إضافة مدرس
+            </button>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" class="form-control border-start-0 ps-0" placeholder="ابحث بالاسم، التخصص، أو الهاتف..." id="searchInput">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle custom-table">
+                <thead>
+                    <tr>
+                        <th width="5%">#</th>
+                        <th>الاسم الكامل</th>
+                        <th>المواد</th>
+                        <th>المراحل</th>
+                        <th>رقم الهاتف</th>
+                        <th class="text-center">النسبة</th>
+                        <th class="text-center">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="teachersTableBody">
+                    <tr><td colspan="7" class="text-center py-5 text-muted">جاري تحميل البيانات...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="teacherModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalTitle">بيانات المدرس</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body bg-light-subtle">
+                <form id="teacherForm" class="row g-3">
+                    <input type="hidden" id="tchIdHidden">
+                    
+                    <div class="col-12">
+                        <div class="section-card">
+                            <h6 class="section-header"><i class="fas fa-user-circle me-2"></i>البيانات الشخصية</h6>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label required">الاسم الأول</label>
+                                    <input type="text" class="form-control" id="tchFirstName" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">اسم الأب</label>
+                                    <input type="text" class="form-control" id="tchMiddleName">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">اسم الجد</label>
+                                    <input type="text" class="form-control" id="tchLastName">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label required">العائلة</label>
+                                    <input type="text" class="form-control" id="tchFamilyName" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label required">رقم الجوال</label>
+                                    <input type="tel" class="form-control text-start" dir="ltr" id="tchPhone" maxlength="10" placeholder="059xxxxxxx" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label required">الواتس أب</label>
+                                    <div class="input-group flex-nowrap" dir="ltr">
+                                        <select class="form-select bg-light text-center" id="tchWhatsappPrefix" style="max-width: 90px;">
+                                            <option value="+970">+970</option>
+                                            <option value="+972">+972</option>
+                                        </select>
+                                        <input type="tel" class="form-control text-start" id="tchWhatsappNum" maxlength="9" placeholder="59xxxxxxx">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="section-card">
+                            <h6 class="section-header"><i class="fas fa-book-open me-2"></i>التخصص والمواد</h6>
+                            
+                            <div class="mb-3">
+                                <label class="form-label required">المواد التي يدرسها</label>
+                                <div class="subject-input-wrapper" onclick="document.getElementById('subjectSearch').focus()">
+                                    <div id="selectedSubjectsArea" class="d-flex flex-wrap gap-2"></div>
+                                    <input type="text" id="subjectSearch" class="subject-search-box" placeholder="اكتب للبحث عن مادة...">
+                                </div>
+                                <div class="subject-dropdown shadow-sm" id="subjectDropdown"></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label required">نسبة المدرس </label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control text-center fw-bold" id="tchPercentage"  min="0" max="100">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="section-card">
+                            <div class="stage-container-wrapper" style="transition: all 0.3s ease;">
+                                <h6 class="section-header"><i class="fas fa-layer-group me-2"></i>الصفوف الدراسية</h6>
+                                <p class="text-muted small mb-2">تظهر الصفوف بناءً على المواد المختارة أعلاه.</p>
+                                
+                                <div class="accordion" id="gradesAccordion">
+                                    
+                                <div class="accordion-item d-none">
+                                    <h2 class="accordion-header" id="headingPrimary">
+                                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePrimary">
+                                            المرحلة الابتدائية (1 - 6)
+                                        </button>
+                                    </h2>
+                                    <div id="collapsePrimary" class="accordion-collapse collapse" data-bs-parent="#gradesAccordion">
+                                        <div class="accordion-body bg-light">
+                                            <div class="grades-wrapper">
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_1" value="1">
+                                                <label class="grade-label-btn" for="gr_1">الصف 1</label>
+
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_2" value="2">
+                                                <label class="grade-label-btn" for="gr_2">الصف 2</label>
+
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_3" value="3">
+                                                <label class="grade-label-btn" for="gr_3">الصف 3</label>
+
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_4" value="4">
+                                                <label class="grade-label-btn" for="gr_4">الصف 4</label>
+
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_5" value="5">
+                                                <label class="grade-label-btn" for="gr_5">الصف 5</label>
+
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_6" value="6">
+                                                <label class="grade-label-btn" for="gr_6">الصف 6</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion-item d-none">
+                                    <h2 class="accordion-header" id="headingMiddle">
+                                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMiddle">
+                                            المرحلة الإعدادية (7 - 9)
+                                        </button>
+                                    </h2>
+                                    <div id="collapseMiddle" class="accordion-collapse collapse" data-bs-parent="#gradesAccordion">
+                                        <div class="accordion-body bg-light">
+                                            <div class="grades-wrapper">
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_7" value="7">
+                                                <label class="grade-label-btn" for="gr_7">الصف 7</label>
+
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_8" value="8">
+                                                <label class="grade-label-btn" for="gr_8">الصف 8</label>
+
+                                                <input type="checkbox" class="btn-check grade-check" id="gr_9" value="9">
+                                                <label class="grade-label-btn" for="gr_9">الصف 9</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion-item d-none">
+                                    <h2 class="accordion-header" id="headingHigh">
+                                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHigh">
+                                            المرحلة الثانوية (10 - 12)
+                                        </button>
+                                    </h2>
+                                    <div id="collapseHigh" class="accordion-collapse collapse" data-bs-parent="#gradesAccordion">
+                                        <div class="accordion-body bg-light">
+                                            <div class="d-flex flex-column gap-3">
+                                                <div class="grades-wrapper">
+                                                    <input type="checkbox" class="btn-check grade-check" id="gr_10" value="10">
+                                                    <label class="grade-label-btn" for="gr_10">الصف 10</label>
+                                                </div>
+                                                
+                                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                    <input type="checkbox" class="btn-check grade-check" id="gr_11" value="11" onchange="toggleBranchSelect(this, 'branch_11')">
+                                                    <label class="grade-label-btn" for="gr_11">الصف 11</label>
+                                                    <select id="branch_11" class="form-select form-select-sm w-auto d-none shadow-sm" style="border-radius: 20px;"></select>
+                                                </div>
+
+                                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                    <input type="checkbox" class="btn-check grade-check" id="gr_12" value="12" onchange="toggleBranchSelect(this, 'branch_12')">
+                                                    <label class="grade-label-btn" for="gr_12">توجيهي (12)</label>
+                                                    <select id="branch_12" class="form-select form-select-sm w-auto d-none shadow-sm" style="border-radius: 20px;"></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                    <div class="col-12">
+                        <div class="section-card">
+                            <h6 class="section-header"><i class="far fa-clock me-2"></i>أوقات التواجد (الجدول)</h6>
+                            
+                            <div class="add-time-box p-3 bg-white rounded border mb-3">
+                                <div class="mb-3">
+                                    <label class="small fw-bold text-muted mb-2 d-block">اختر الأيام (يمكنك اختيار أكثر من يوم)</label>
+                                    <div class="d-flex flex-wrap gap-2" id="daysCheckboxGroup">
+                                        <input type="checkbox" class="btn-check day-check" id="day_sat" value="السبت" autocomplete="off">
+                                        <label class="btn btn-outline-secondary btn-sm rounded-pill px-3" for="day_sat">السبت</label>
+
+                                        <input type="checkbox" class="btn-check day-check" id="day_sun" value="الأحد" autocomplete="off">
+                                        <label class="btn btn-outline-secondary btn-sm rounded-pill px-3" for="day_sun">الأحد</label>
+
+                                        <input type="checkbox" class="btn-check day-check" id="day_mon" value="الإثنين" autocomplete="off">
+                                        <label class="btn btn-outline-secondary btn-sm rounded-pill px-3" for="day_mon">الإثنين</label>
+
+                                        <input type="checkbox" class="btn-check day-check" id="day_tue" value="الثلاثاء" autocomplete="off">
+                                        <label class="btn btn-outline-secondary btn-sm rounded-pill px-3" for="day_tue">الثلاثاء</label>
+
+                                        <input type="checkbox" class="btn-check day-check" id="day_wed" value="الأربعاء" autocomplete="off">
+                                        <label class="btn btn-outline-secondary btn-sm rounded-pill px-3" for="day_wed">الأربعاء</label>
+
+                                        <input type="checkbox" class="btn-check day-check" id="day_thu" value="الخميس" autocomplete="off">
+                                        <label class="btn btn-outline-secondary btn-sm rounded-pill px-3" for="day_thu">الخميس</label>
+
+                                        <input type="checkbox" class="btn-check day-check" id="day_fri" value="الجمعة" autocomplete="off">
+                                        <label class="btn btn-outline-secondary btn-sm rounded-pill px-3" for="day_fri">الجمعة</label>
+                                    </div>
+                                </div>
+
+                                <div class="row g-2 align-items-end">
+                                    <div class="col-md-4">
+                                        <label class="small fw-bold text-muted mb-1">من الساعة</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control text-center time-picker" id="scheduleStart" placeholder="--:--" readonly>
+                                            <span class="input-group-text bg-white"><i class="far fa-clock"></i></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="small fw-bold text-muted mb-1">إلى الساعة</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control text-center time-picker" id="scheduleEnd" placeholder="--:--" readonly>
+                                            <span class="input-group-text bg-white"><i class="far fa-clock"></i></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-success w-100" onclick="addTimeSlot()">
+                                            <i class="fas fa-plus"></i> إضافة المواعيد
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="schedule-display bg-light rounded p-3" id="scheduleDisplayArea">
+                                <div class="text-center text-muted py-3">
+                                    <i class="far fa-calendar-times fa-2x mb-2 opacity-25"></i>
+                                    <p class="small mb-0">لم يتم إضافة أي مواعيد بعد</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">ملاحظات إضافية</label>
+                        <textarea class="form-control" id="tchNotes" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0 bg-light-subtle">
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" class="btn btn-primary px-4" onclick="saveTeacher()">
+                    <i class="fas fa-check-circle me-2"></i> حفظ البيانات
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="/js/Teachers.js"></script> 
+</body>
+</html>

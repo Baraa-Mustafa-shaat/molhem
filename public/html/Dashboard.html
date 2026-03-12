@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/images/logo.PNG" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية | مركز ملهم التعليمي</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/Dashboard.css">
+    <link rel="stylesheet" href="../css/common.css">
+    <script src="../js/common.js"></script>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="brand-logo" id="brandLogo" title="اضغط لتصغير/تكبير القائمة" style="cursor: pointer;">
+        <i class="fas fa-layer-group"></i>
+        <span class="logo-text"> مركز ملهم التعليمي</span>
+    </div>
+    <ul class="nav flex-column" id="sidebarMenu">
+        <li class="nav-item">
+            <a class="nav-link active" href="/Mulhem_Education_Center/main"><i class="fas fa-home"></i> <span>الرئيسـية</span></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Mulhem_Education_Center/students"><i class="fas fa-user-graduate"></i> <span>الطـلاب</span></a>
+        </li>
+        
+        <li class="nav-item" id="menu-teachers">
+            <a class="nav-link" href="/Mulhem_Education_Center/teachers"><i class="fas fa-chalkboard-teacher"></i> <span>المدرسين</span></a>
+        </li>
+        <li class="nav-item" id="menu-courses">
+            <a class="nav-link" href="/Mulhem_Education_Center/courses"><i class="fas fa-book-reader"></i> <span>الدورات والشُعب</span></a>
+        </li>
+        
+        <li class="nav-item">
+            <a class="nav-link" href="/Mulhem_Education_Center/money-records"><i class="fas fa-wallet"></i> <span>المالية</span></a>
+        </li>
+        <li class="nav-item" id="menu-settings">
+            <a class="nav-link" href="/Mulhem_Education_Center/advanced-settings"><i class="fas fa-user-shield"></i> <span>الأدوار المتقدمة</span></a>
+        </li>
+        
+        <li class="nav-item">
+            <a class="nav-link text-danger" href="javascript:void(0)" id="logoutBtn" data-url="/Mulhem_Education_Center/logout">
+                <i class="fas fa-sign-out-alt"></i> <span>خروج</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+<div class="main-content">
+    
+    <div class="top-navbar">
+        <button class="btn btn-light d-md-none" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+        <div class="d-flex align-items-center justify-content-between w-100">
+            <h4 class="mb-0 fw-bold">لوحة المعلومات</h4>
+            <span class="text-muted fw-bold" id="currentDateDisplay"></span>
+        </div>
+    </div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card bg-gradient-primary" id="studentsTodayCard" style="cursor: pointer;">
+            <i class="fas fa-user-graduate icon-bg"></i>
+            <h5>طلاب اليوم بالقاعات</h5>
+            <h2 id="statStudents">...</h2>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card bg-gradient-success" id="teachersCountCard" style="cursor: pointer;">
+            <i class="fas fa-chalkboard-teacher icon-bg"></i>
+            <h5>عدد المدرسين اليومي</h5>
+            <h2 id="statTeachers">...</h2>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card bg-gradient-warning" id="coursesTodayCard" style="cursor: pointer;">
+            <i class="fas fa-clock icon-bg"></i>
+            <h5>حصص اليوم المجدولة</h5>
+            <h2 id="statCourses">...</h2>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="stat-card bg-gradient-info" id="todayIncomeTitle" style="cursor: pointer;">
+            <i class="fas fa-hand-holding-usd icon-bg"></i>
+            <h5 style="color: #ffffff;">التقرير اليومي</h5>
+            <h2 id="statIncome">...</h2>
+        </div>
+    </div>
+</div>
+
+    <div class="custom-table-container">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h5 class="fw-bold mb-1 text-danger">
+                    <i class="fas fa-exclamation-circle ms-2"></i> مستحقات واجبة السداد
+                </h5>
+                <p class="text-muted small mb-0">قائمة بالطلاب الذين عليهم دفعات متأخرة أو قريبة الاستحقاق</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>اسم الطالب</th>
+                        <th>الدورة /المساق</th>
+                        <th>رقم الهاتف</th>
+                        <th>تاريخ الاستحقاق</th>
+                        <th>المبلغ المتبقي</th>
+                        <th>الحالة</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="unpaidTable">
+                    <tr><td colspan="6" class="text-center py-4">جاري تحميل البيانات المالية...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="payModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">تسجيل دفعة جديدة (شيكل)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="payForm">
+            <input type="hidden" id="payInvId">
+            <input type="hidden" id="payTotalRemaining">
+            <input type="hidden" id="payCurrentDueDate">
+            <input type="hidden" id="payMonthlyPrice"> <input type="hidden" id="payStudentName">
+            <input type="hidden" id="payCourseTitle">
+            <div class="mb-3">
+                <label class="form-label">الطالب</label>
+                <input type="text" class="form-control" id="payStudentNameDisplay" disabled>
+            </div>
+        
+
+            <div class="mb-3">
+                <label class="form-label">عن المادة الدراسية:</label>
+                <input type="text" class="form-control text-muted" id="payCourseDisplay" disabled>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">المبلغ (شيكل)</label>
+                    <input type="number" class="form-control" id="payAmount" required min="1">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">طريقة الدفع</label>
+                    <select class="form-select" id="payMethod" onchange="toggleBankField()">
+                        <option value="cash">كاش (Cash)</option>
+                        <option value="bank_transfer">بنك</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3 d-none" id="bankAccountDiv">
+                <label class="form-label text-primary fw-bold">اسم الحساب المُرسل منه الحوالة:</label>
+                <input type="text" class="form-control" id="payBankAccountName" placeholder="اكتب الاسم كما في الحوالة">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ملاحظات إضافية</label>
+                <textarea class="form-control" id="payNotes" rows="2"></textarea>
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        <button type="button" class="btn btn-primary" onclick="processPayment()">
+            <i class="fas fa-print"></i> حفظ وطباعة السند
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="receiptContainer" style="position: absolute; top: -9999px; left: -9999px; width: 600px; background: white; padding: 40px; border: 4px double #333; direction: rtl; font-family: 'Cairo', sans-serif;">
+    
+    <div style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 15px; margin-bottom: 20px;">
+        <h1 style="margin: 0; font-weight: 800; color: #2c3e50;">مركز ملهم التعليمي</h1>
+        <p style="margin: 5px 0; font-size: 14px;">Molhem Educational Center</p>
+        <div style="background: #333; color: white; display: inline-block; padding: 5px 20px; border-radius: 15px; margin-top: 10px;">سند قبض مالي</div>
+    </div>
+    
+    <div style="font-size: 18px; line-height: 2;">
+        <div style="display: flex; justify-content: space-between;">
+            <span><strong>رقم السند:</strong> <span id="recId" style="color: #c0392b;"></span></span>
+            <span><strong>تاريخ التحرير:</strong> <span id="recDate"></span></span>
+        </div>
+
+        <div>
+            <strong>استلمنا من الطالب/ة:</strong> 
+            <span id="recName" style="border-bottom: 1px dotted #000; padding: 0 10px; font-weight: bold;"></span>
+        </div>
+        
+        <div>
+            <strong>مبلغ وقدره:</strong> 
+            <span id="recAmount" style="font-weight: bold; font-size: 20px;"></span> شيكل لا غير.
+        </div>
+
+        <div style="margin-top: 10px; background-color: #f0f8ff; padding: 15px; border: 1px solid #d1e7dd; border-radius: 5px;">
+            <div>
+                <strong>وذلك عن:</strong> تسديد الرسوم الشهرية للمواد الدراسية:
+                <br>
+                <span id="recCourses" style="font-weight: bold; color: #2980b9; margin-right: 20px;"></span>
+            </div>
+            
+            <hr style="margin: 10px 0; border-color: #ccc;">
+
+            <div style="display: flex; justify-content: space-between; font-size: 16px;">
+                 <span>المبلغ المتبقي لهذا الشهر:</span>
+                 <span style="font-weight: bold; color: #c0392b;"><span id="recRemaining">0</span> شيكل</span>
+            </div>
+        </div>
+
+        <div id="recBankInfo" style="display: none; font-size: 14px; margin-top: 5px; color: #555;">
+            (حوالة بنكية - حساب: <span id="recSenderAccount"></span>)
+        </div>
+
+        <div style="margin-top: 15px; border-top: 2px solid #eee; padding-top: 10px;">
+            <i class="fas fa-calendar-check"></i> <strong>تاريخ الاستحقاق القادم:</strong> 
+            <span id="recNextDue" style="font-weight: bold; color: #d35400; font-size: 20px;"></span>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 50px; align-items: flex-end;">
+        <div style="text-align: center;">
+            <p>المحاسب: <span id="recStaffName"></span></p>
+        </div>
+            <div style="text-align: center;">
+                <p style="margin-bottom: 40px;">الختم الرسمي</p>       
+                <img src="../images/الختم.jpeg" alt="ختم المركز" style="width: 100px; height: auto; max-height: 100px;">
+            </div>
+    </div>
+</div>
+
+<div class="modal fade" id="todayStudentsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-user-graduate me-2"></i> قائمة طلاب اليوم بالقاعات</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>المساق</th>
+                                <th>القاعة</th>
+                                <th>وقت الحصة</th>
+                                <th>رقم التواصل</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todayStudentsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="todayClassesModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title"><i class="fas fa-chalkboard me-2"></i> جدول حصص اليوم</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>المساق</th>
+                                <th>المدرس</th>
+                                <th>القاعة</th>
+                                <th>من</th>
+                                <th>إلى</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todayClassesTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="dailyReportModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">تقرير الإيرادات والمصاريف اليومي</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered table-striped">
+          <thead class="table-light">
+            <tr>
+              <th>الوقت</th>
+              <th>الاسم / المصروف</th>
+              <th>المبلغ</th>
+              <th>آلية الدفع / نوع المصروف</th>
+            </tr>
+          </thead>
+          <tbody id="dailyReportBody">
+            <!-- البيانات ستظهر هنا -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="todayTeachersModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="fas fa-chalkboard-teacher me-2"></i>جدول المدرسين اليوم</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="py-3 px-4">المدرس</th>
+                                <th class="py-3">المادة</th>
+                                <th class="py-3">الوقت</th>
+                                <th class="py-3">رقم الهاتف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todayTeachersBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="../js/Dashboard.js"></script>
+</body>
+</html>

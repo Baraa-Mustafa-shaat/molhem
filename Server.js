@@ -23,7 +23,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 app.use(session({
-    secret: 'molham_secret_key_123', // غير هذا المفتاح لأي نص عشوائي
+  secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: { secure: false } // اجعلها false إذا كنت تستخدم http وليس https

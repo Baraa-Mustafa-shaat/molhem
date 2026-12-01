@@ -2842,7 +2842,7 @@ const qrcode = require('qrcode-terminal');
 const client = new Client({
     authStrategy: new LocalAuth(), // حفظ الجلسة
     puppeteer: { 
-        headless: false, // يشتغل في الخلفية بدون ما يفتح متصفح قدامك
+        headless:true, // يشتغل في الخلفية بدون ما يفتح متصفح قدامك
         args: [
             '--no-sandbox',
             '--disable-setuid-sandbox',

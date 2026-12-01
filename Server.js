@@ -1,12 +1,10 @@
 const bodyParser = require('body-parser');
 const cors = require('cors');
-const { exec } = require('child_process'); 
 const { Pool } = require('pg');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
-const port = 3000;
-const url = `http://localhost:${port}/Mulhem_Education_Center/login`;
+const port = process.env.PORT || 3000;
 const { MessageMedia } = require('whatsapp-web.js');
 const mysql = require('mysql2');
 const express = require('express');
@@ -3156,12 +3154,9 @@ app.post('/send-to-offering', async (req, res) => {
 });
 
 // =================== 8. تشغيل السيرفر ===================
-app.listen(port, () => {
-    console.log(`-----------------------------------------`);
-    console.log(`Server is running on: ${url}`);
-
-    // الأمر اللي بيفتح المتصفح تلقائياً حسب نظام التشغيل (ويندوز، ماك، لينكس)
-    const start = (process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'start' : 'xdg-open');
-    exec(`${start} ${url}`);
+app.listen(port, '0.0.0.0', () => {
+    console.log('-----------------------------------------');
+    console.log(`Server is running on port: ${port}`);
+    console.log('Baraa Shaat System is running successfully!');
 });
 

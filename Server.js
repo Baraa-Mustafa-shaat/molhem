@@ -13,11 +13,10 @@ const session = require('express-session')
 
 // =================== 1. إعدادات قاعدة البيانات ===================
 const pool = new Pool({
-  user: 'braa',
-  host: 'localhost',
-  database: 'Hamada_Db',
-  password: '123456',
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL
+    ? { rejectUnauthorized: false }
+    : false
 });
 
 app.use(express.json({ limit: '10mb' }));
